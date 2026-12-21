@@ -68,13 +68,22 @@ _Belum diisi._
 
 Notebook: [finetune_smsa.ipynb](https://colab.research.google.com/github/IndoNLP/indonlu/blob/master/examples/finetune_smsa.ipynb)
 
+**Hasil validasi setelah 1 epoch**
+
+![Hasil validasi di Google Colab](images/hasil-validasi.png)
+
+**Prediksi tiga kalimat contoh setelah fine-tuning**
+
+![Prediksi kalimat contoh di Google Colab](images/hasil-kalimat.png)
+
 <!--
-Simpan screenshot ke folder images, lalu tampilkan dengan:
-![Hasil uji coba di Colab](images/hasil-colab.png)
-Kalau error: tulis pesan error dan apa saja yang sudah dicoba.
+Tulis dengan kata-kata sendiri:
+- Apa yang diubah dari notebook asli (epoch, num_workers) dan alasannya?
+- Error apa yang muncul dan bagaimana mengatasinya?
+- Apa arti hasilnya?
 -->
 
-_Belum diisi._
+_Penjelasan belum diisi._
 
 ## 7. Sumber
 

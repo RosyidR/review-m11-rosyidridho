@@ -32,21 +32,19 @@ _Belum diisi._
 
 ### 3.1 Pra-pemrosesan
 
-<!-- Lihat sel "Prepare Dataset": pembagian data, tokenisasi, padding, attention mask. -->
-
-_Belum diisi._
+Dataset SmSA terdiri dari 11.000 data latih, 1.260 data validasi, dan 500 data uji. Setiap kalimat dipecah menjadi token oleh tokenizer IndoBERT, lalu diubah menjadi angka, karena komputer hanya bisa menghitung angka. Panjang kalimat dalam satu batch disamakan dengan padding, maksimum 512 token. Attention mask dipakai supaya model mengabaikan token kosong.
 
 ### 3.2 Pemodelan
 
-<!-- Lihat sel "Load Model" dan "Fine Tuning": model, optimizer, learning rate, epoch, batch size. -->
-
-_Belum diisi._
+Model yang dipakai adalah `indobert-base-p1`, dengan 12 lapisan dan sekitar 124 juta parameter. Di atasnya ada lapisan klasifikasi dengan 3 output. Model dilatih dengan optimizer Adam, learning rate 3e-6, dan batch 32. Learning rate-nya kecil supaya pengetahuan dari pre-training tidak rusak.
 
 ### 3.3 Evaluasi
 
-<!-- Metrik apa yang dipakai? Mengapa akurasi saja tidak cukup kalau jumlah tiap label tidak seimbang? -->
+Model dievaluasi pada data validasi dengan akurasi, F1, recall, dan precision. Ketiga metrik terakhir memakai rata-rata macro. Label data uji disamarkan, jadi hasil yang saya laporkan berasal dari data validasi.
 
-_Belum diisi._
+<!-- Tambahkan: mengapa akurasi saja tidak cukup. -->
+
+_Sebagian belum diisi._
 
 ## 4. Kelebihan dan keterbatasan
 

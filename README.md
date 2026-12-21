@@ -8,13 +8,15 @@
 
 ## 1. Deskripsi permasalahan
 
-<!--
-- Masalah nyata apa yang diselesaikan, dan siapa yang membutuhkannya?
-- Apa input dan output-nya? (teks -> positive / neutral / negative)
-- Mengapa bahasa Indonesia menjadi tantangan tersendiri?
--->
+Klinik menerima ulasan pasien dalam bentuk teks. Kalau dibaca satu per satu secara manual, jumlahnya terlalu banyak dan memakan waktu.
 
-_Belum diisi._
+Analisis sentimen membantu dengan mengelompokkan teks secara otomatis. Input-nya berupa kalimat bahasa Indonesia, dan output-nya salah satu dari tiga label: positive, neutral, atau negative.
+
+Menurut Wilie dkk. (2020), bahasa Indonesia banyak dipakai di internet, tetapi riset NLP-nya berjalan lambat karena sumber dayanya terbatas.
+
+<!-- Tambahkan: contoh ulasan dan labelnya, tantangan bahasa Indonesia, alasan memilih topik. -->
+
+_Sebagian belum diisi._
 
 ## 2. Ringkasan metode
 

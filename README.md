@@ -76,14 +76,25 @@ Notebook: [finetune_smsa.ipynb](https://colab.research.google.com/github/IndoNLP
 
 ![Prediksi kalimat contoh di Google Colab](images/hasil-kalimat.png)
 
-<!--
-Tulis dengan kata-kata sendiri:
-- Apa yang diubah dari notebook asli (epoch, num_workers) dan alasannya?
-- Error apa yang muncul dan bagaimana mengatasinya?
-- Apa arti hasilnya?
--->
+**Perubahan dari notebook asli**
 
-_Penjelasan belum diisi._
+Saya menjalankan notebook di Google Colab dengan GPU T4. Saya menambahkan perintah `git clone` karena folder `utils` dan `dataset` tidak ikut terbuka di Colab. Jumlah epoch saya ubah dari 5 menjadi 1 karena hanya untuk uji coba dan menghemat waktu GPU. Nilai `num_workers` saya ubah dari 16 menjadi 2 karena Colab menyarankan maksimum 2 proses. Kalau lebih, pemuatan data bisa lambat atau macet.
+
+**Kendala**
+
+Awalnya muncul error `Torch not compiled with CUDA enabled` pada baris `model.cuda()`. Penyebabnya, runtime awal belum memakai GPU, sedangkan perintah itu membutuhkan GPU NVIDIA. Saya mengatasinya dengan mengganti runtime ke T4 GPU, lalu menjalankan ulang semua sel dari awal karena pergantian runtime menghapus file dan variabel.
+
+**Hasil**
+
+Setelah 1 epoch, akurasi validasi mencapai 0,93 dan F1 0,90.
+
+| Kalimat | Sebelum fine-tuning | Sesudah fine-tuning |
+|---|---|---|
+| Bahagia hatiku melihat pernikahan putri sulungku yang cantik jelita | neutral (37,8%) | positive (96,6%) |
+| Budi pergi ke pondok indah mall membeli cakwe | neutral (35,1%) | neutral (90,0%) |
+| Dasar anak sialan!! Kurang ajar!! | negative (38,5%) | negative (98,5%) |
+
+Menurut saya, ini menunjukkan bahwa setelah fine-tuning model sudah bisa membedakan sentimen kalimat.
 
 ## 7. Sumber
 

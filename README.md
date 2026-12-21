@@ -4,19 +4,15 @@
 **NPM:** 1052600049  
 **Mata kuliah:** The Implementation of Artificial Intelligence (Pertemuan 11)
 
-<!-- Teks di dalam tanda komentar ini tidak tampil di GitHub. Hapus setelah bagiannya selesai ditulis. -->
-
 ## 1. Deskripsi permasalahan
 
 Klinik menerima ulasan pasien dalam bentuk teks. Kalau dibaca satu per satu secara manual, jumlahnya terlalu banyak dan memakan waktu.
 
-Analisis sentimen membantu dengan mengelompokkan teks secara otomatis. Input-nya berupa kalimat bahasa Indonesia, dan output-nya salah satu dari tiga label: positive, neutral, atau negative.
+Analisis sentimen membantu dengan mengelompokkan teks secara otomatis. Input-nya berupa kalimat bahasa Indonesia, dan output-nya salah satu dari tiga label: positive, neutral, atau negative. Contohnya, "Dokternya ramah, tapi antrenya hampir dua jam." termasuk negative.
 
-Menurut Wilie dkk. (2020), bahasa Indonesia banyak dipakai di internet, tetapi riset NLP-nya berjalan lambat karena sumber dayanya terbatas.
+Menurut Wilie dkk. (2020), bahasa Indonesia banyak dipakai di internet, tetapi riset NLP-nya berjalan lambat karena sumber dayanya terbatas. Selain itu, bahasa Indonesia sulit bagi komputer karena banyak singkatan dan bahasa gaul, seperti "gak" dan "bgt", serta campuran bahasa Inggris atau daerah.
 
-<!-- Tambahkan: contoh ulasan dan labelnya, tantangan bahasa Indonesia, alasan memilih topik. -->
-
-_Sebagian belum diisi._
+Saya memilih topik ini karena saya bekerja di bidang kesehatan.
 
 ## 2. Ringkasan metode
 
@@ -24,9 +20,7 @@ Metode yang dipakai adalah Deep Learning dengan IndoBERT, yaitu model BERT yang 
 
 Prosesnya terdiri dari dua tahap. Pada tahap pre-training, model dilatih dengan Indo4B, kumpulan sekitar 4 miliar kata dari media sosial, blog, berita, dan situs web. Pada tahap fine-tuning, model dilatih lagi dengan 11.000 kalimat SmSA yang sudah berlabel. Perbedaannya, pre-training belajar bahasa umum, sedangkan fine-tuning belajar tugas khusus.
 
-<!-- Tambahkan: mengapa model tidak dilatih dari nol. -->
-
-_Sebagian belum diisi._
+Model tidak dilatih dari nol karena butuh data yang sangat besar dan waktu GPU yang lama.
 
 ## 3. Alur proses
 
@@ -40,11 +34,7 @@ Model yang dipakai adalah `indobert-base-p1`, dengan 12 lapisan dan sekitar 124 
 
 ### 3.3 Evaluasi
 
-Model dievaluasi pada data validasi dengan akurasi, F1, recall, dan precision. Ketiga metrik terakhir memakai rata-rata macro. Label data uji disamarkan, jadi hasil yang saya laporkan berasal dari data validasi.
-
-<!-- Tambahkan: mengapa akurasi saja tidak cukup. -->
-
-_Sebagian belum diisi._
+Model dievaluasi pada data validasi dengan akurasi, F1, recall, dan precision. Ketiga metrik terakhir memakai rata-rata macro. Akurasi saja tidak cukup karena model yang selalu menebak "positif" bisa terlihat bagus, padahal tidak menemukan satu pun keluhan. Label data uji disamarkan, jadi hasil yang saya laporkan berasal dari data validasi.
 
 ## 4. Kelebihan dan keterbatasan
 
@@ -55,24 +45,18 @@ _Sebagian belum diisi._
 
 ### Keterbatasan
 
-- Label tidak seimbang: hanya 1.148 dari 11.000 data latih berlabel netral.
-- Data latihnya bukan khusus ulasan klinik.
+- Label tidak seimbang: hanya 1.148 dari 11.000 data latih berlabel netral. Akibatnya, model kemungkinan lebih sering salah menebak kalimat netral.
+- Data latihnya bukan khusus ulasan klinik. Kalau dipakai untuk ulasan pasien, akurasinya mungkin turun karena istilahnya berbeda, jadi perlu diuji dulu dengan ulasan klinik.
 - Training membutuhkan GPU. Di runtime tanpa GPU, notebook langsung error.
 - Kode perlu disesuaikan: `num_workers` terlalu besar untuk Colab, dan parameter `lowercase=True` di notebook ternyata tidak dipakai oleh kelas dataset-nya.
-
-<!-- Tambahkan: akibat label netral yang sedikit, dan dampaknya kalau dipakai untuk ulasan pasien. -->
-
-_Sebagian belum diisi._
 
 ## 5. Insight
 
 Sebelum fine-tuning, keyakinan model pada tiga kalimat contoh hanya sekitar 35-38%, hampir sama dengan menebak acak. Setelah 1 epoch, naik menjadi 90-98%. Dari sini saya memahami bahwa model tetap perlu dilatih untuk tugas khusus.
 
-Untuk mini project, saya ingin menerapkan pendekatan ini pada ulasan klinik.
+Dari error CUDA, saya belajar untuk memeriksa runtime sebelum menjalankan kode.
 
-<!-- Tambahkan: pelajaran dari error CUDA, dan langkah pertama mini project. -->
-
-_Sebagian belum diisi._
+Untuk mini project, saya ingin menerapkan pendekatan ini pada ulasan klinik. Langkah pertamanya adalah menguji model ini pada beberapa ulasan klinik buatan sendiri.
 
 ## 6. Uji coba di Google Colab
 

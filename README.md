@@ -66,9 +66,13 @@ _Sebagian belum diisi._
 
 ## 5. Insight
 
-<!-- Apa yang baru Anda pahami? Apa yang akan Anda pakai atau ubah untuk mini project? -->
+Sebelum fine-tuning, keyakinan model pada tiga kalimat contoh hanya sekitar 35-38%, hampir sama dengan menebak acak. Setelah 1 epoch, naik menjadi 90-98%. Dari sini saya memahami bahwa model tetap perlu dilatih untuk tugas khusus.
 
-_Belum diisi._
+Untuk mini project, saya ingin menerapkan pendekatan ini pada ulasan klinik.
+
+<!-- Tambahkan: pelajaran dari error CUDA, dan langkah pertama mini project. -->
+
+_Sebagian belum diisi._
 
 ## 6. Uji coba di Google Colab
 

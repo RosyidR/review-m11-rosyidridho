@@ -20,13 +20,13 @@ _Sebagian belum diisi._
 
 ## 2. Ringkasan metode
 
-<!--
-- Apa itu IndoBERT, dan data apa yang dipakai untuk pre-training?
-- Apa bedanya pre-training dan fine-tuning?
-- Mengapa memakai model pre-trained, bukan melatih dari nol?
--->
+Metode yang dipakai adalah Deep Learning dengan IndoBERT, yaitu model BERT yang dilatih khusus untuk bahasa Indonesia. Model ini berbasis Transformer, sehingga makna sebuah kata dibaca berdasarkan kata-kata di sekitarnya.
 
-_Belum diisi._
+Prosesnya terdiri dari dua tahap. Pada tahap pre-training, model dilatih dengan Indo4B, kumpulan sekitar 4 miliar kata dari media sosial, blog, berita, dan situs web. Pada tahap fine-tuning, model dilatih lagi dengan 11.000 kalimat SmSA yang sudah berlabel. Perbedaannya, pre-training belajar bahasa umum, sedangkan fine-tuning belajar tugas khusus.
+
+<!-- Tambahkan: mengapa model tidak dilatih dari nol. -->
+
+_Sebagian belum diisi._
 
 ## 3. Alur proses
 

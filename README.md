@@ -50,13 +50,19 @@ _Sebagian belum diisi._
 
 ### Kelebihan
 
-_Belum diisi._
+- Training cepat: 1 epoch selesai dalam 2 menit 41 detik di GPU T4, dengan akurasi validasi 0,93 dan F1 0,90. Menurut saya, ini berguna karena mahasiswa bisa melatih model tanpa GPU sendiri.
+- Dataset, kode, dan model tersedia terbuka, sehingga hasilnya bisa dicoba ulang oleh orang lain.
 
 ### Keterbatasan
 
-<!-- Pikirkan: keseimbangan label, kebutuhan GPU, bahasa gaul, sarkasme, umur kode. -->
+- Label tidak seimbang: hanya 1.148 dari 11.000 data latih berlabel netral.
+- Data latihnya bukan khusus ulasan klinik.
+- Training membutuhkan GPU. Di runtime tanpa GPU, notebook langsung error.
+- Kode perlu disesuaikan: `num_workers` terlalu besar untuk Colab, dan parameter `lowercase=True` di notebook ternyata tidak dipakai oleh kelas dataset-nya.
 
-_Belum diisi._
+<!-- Tambahkan: akibat label netral yang sedikit, dan dampaknya kalau dipakai untuk ulasan pasien. -->
+
+_Sebagian belum diisi._
 
 ## 5. Insight
 
